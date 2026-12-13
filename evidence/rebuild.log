@@ -1,0 +1,19 @@
+=== before ===
+ rows | distinct_keys 
+------+---------------
+  322 |           322
+(1 row)
+
+=== rebuild ===
+CREATE SCHEMA
+BEGIN
+DROP TABLE
+CREATE TABLE
+INSERT 0 322
+COMMIT
+=== after ===
+ rows | distinct_keys 
+------+---------------
+  322 |           322
+(1 row)
+

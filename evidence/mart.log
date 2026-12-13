@@ -1,0 +1,43 @@
+=== \d dds.fact_rates_daily ===
+                 Table "dds.fact_rates_daily"
+      Column       |  Type   | Collation | Nullable | Default 
+-------------------+---------+-----------+----------+---------
+ rate_date         | date    |           | not null | 
+ base_currency     | text    |           | not null | 
+ quote_currency    | text    |           | not null | 
+ pair              | text    |           | not null | 
+ rate              | numeric |           | not null | 
+ rate_prev         | numeric |           |          | 
+ day_change_pct    | numeric |           |          | 
+ period_first_rate | numeric |           | not null | 
+ period_last_rate  | numeric |           | not null | 
+ period_change_pct | numeric |           | not null | 
+ period_avg        | numeric |           | not null | 
+ period_min        | numeric |           | not null | 
+ period_max        | numeric |           | not null | 
+ volatility_pct    | numeric |           | not null | 
+Indexes:
+    "fact_rates_daily_pkey" PRIMARY KEY, btree (rate_date, base_currency, quote_currency)
+
+=== rows/keys ===
+ rows | distinct_keys 
+------+---------------
+  322 |           322
+(1 row)
+
+=== period/pairs ===
+    min     |    max     | count 
+------------+------------+-------
+ 2026-10-01 | 2026-11-15 |     7
+(1 row)
+
+=== sample rows ===
+ rate_date  | base_currency | quote_currency |  pair   |   rate   | rate_prev | day_change_pct | period_first_rate | period_last_rate | period_change_pct | period_avg | period_min | period_max | volatility_pct 
+------------+---------------+----------------+---------+----------+-----------+----------------+-------------------+------------------+-------------------+------------+------------+------------+----------------
+ 2026-10-01 | USD           | AUD            | USD/AUD | 1.438500 |           |                |          1.438500 |         1.471200 |            2.2732 |   1.436867 |   1.421100 |   1.471200 |         3.4868
+ 2026-10-01 | USD           | CAD            | USD/CAD | 1.421800 |           |                |          1.421800 |         1.424600 |            0.1969 |   1.412037 |   1.395500 |   1.424900 |         2.0821
+ 2026-10-01 | USD           | CHF            | USD/CHF | 0.834140 |           |                |          0.834140 |         0.836310 |            0.2601 |   0.826686 |   0.816610 |   0.836310 |         2.3830
+ 2026-10-01 | USD           | CNY            | USD/CNY | 6.701300 |           |                |          6.701300 |         6.665400 |           -0.5357 |   6.675641 |   6.646100 |   6.701300 |         0.8269
+ 2026-10-01 | USD           | EUR            | USD/EUR | 0.999990 |           |                |          0.999990 |         0.903540 |           -9.6451 |   0.895121 |   0.885980 |   0.999990 |        12.7368
+(5 rows)
+

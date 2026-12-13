@@ -1,0 +1,77 @@
+=== Incremental update demo ===
+--- 1. Before: ODS and mart ---
+ count |    min     |    max     
+-------+------------+------------
+   322 | 2026-10-01 | 2026-11-15
+(1 row)
+
+ count |    min     |    max     
+-------+------------+------------
+   322 | 2026-10-01 | 2026-11-15
+(1 row)
+
+--- 2. Insert new date into ODS: 2026-11-16 USD/EUR 0.900000 ---
+INSERT 0 1
+--- 3. Run incremental SQL ---
+BEGIN
+SELECT 1
+INSERT 0 47
+UPDATE 47
+UPDATE 47
+COMMIT
+--- 4. After: ODS and mart ---
+ count |    min     |    max     
+-------+------------+------------
+   323 | 2026-10-01 | 2026-11-16
+(1 row)
+
+ count |    min     |    max     
+-------+------------+------------
+   323 | 2026-10-01 | 2026-11-16
+(1 row)
+
+--- 5. USD/EUR period_* ---
+ rate_date  |   rate   | period_last_rate | period_change_pct | volatility_pct 
+------------+----------+------------------+-------------------+----------------
+ 2026-11-16 | 0.900000 |         0.900000 |           -9.9991 |        12.7353
+ 2026-11-15 | 0.903540 |         0.900000 |           -9.9991 |        12.7353
+ 2026-11-14 | 0.903240 |         0.900000 |           -9.9991 |        12.7353
+(3 rows)
+
+--- 6. Other pairs not touched ---
+  pair   |  max_date  
+---------+------------
+ USD/AUD | 2026-11-15
+ USD/CAD | 2026-11-15
+ USD/CHF | 2026-11-15
+ USD/CNY | 2026-11-15
+ USD/EUR | 2026-11-16
+ USD/GBP | 2026-11-15
+ USD/JPY | 2026-11-15
+(7 rows)
+
+--- 7. Repeat incremental (idempotent) ---
+BEGIN
+SELECT 0
+INSERT 0 0
+UPDATE 0
+UPDATE 0
+COMMIT
+ count |    min     |    max     
+-------+------------+------------
+   323 | 2026-10-01 | 2026-11-16
+(1 row)
+
+--- 8. Cleanup: remove test row, rebuild mart ---
+DELETE 1
+CREATE SCHEMA
+BEGIN
+DROP TABLE
+CREATE TABLE
+INSERT 0 322
+COMMIT
+ count |    min     |    max     
+-------+------------+------------
+   322 | 2026-10-01 | 2026-11-15
+(1 row)
+

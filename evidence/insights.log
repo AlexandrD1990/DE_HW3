@@ -1,0 +1,22 @@
+  pair   | volatility_pct | period_min | period_max 
+---------+----------------+------------+------------
+ USD/EUR |          12.74 |   0.885980 |   0.999990
+(1 row)
+
+  pair   | rate_date  |   rate   | rate_prev | day_change_pct 
+---------+------------+----------+-----------+----------------
+ USD/EUR | 2026-10-02 | 0.885980 |  0.999990 |       -11.4011
+(1 row)
+
+  pair   | period_first_rate | period_last_rate | period_change_pct 
+---------+-------------------+------------------+-------------------
+ USD/EUR |          0.999990 |         0.903540 |           -9.6451
+(1 row)
+
+  pair   | volatility_pct 
+---------+----------------
+ USD/CNY |           0.83
+ USD/GBP |           1.88
+ USD/JPY |           1.88
+(3 rows)
+

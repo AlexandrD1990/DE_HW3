@@ -1,0 +1,16 @@
+                                                    QUERY PLAN                                                     
+-------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=10.30..10.41 rows=46 width=10) (actual time=0.720..0.722 rows=46 loops=1)
+   Sort Key: rate_date
+   Sort Method: quicksort  Memory: 27kB
+   Buffers: shared hit=3 read=5
+   ->  Seq Scan on fact_rates_daily  (cost=0.00..9.03 rows=46 width=10) (actual time=0.674..0.697 rows=46 loops=1)
+         Filter: (pair = 'USD/EUR'::text)
+         Rows Removed by Filter: 276
+         Buffers: shared read=5
+ Planning:
+   Buffers: shared hit=72 read=19 dirtied=1
+ Planning Time: 3.620 ms
+ Execution Time: 0.756 ms
+(12 rows)
+

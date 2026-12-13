@@ -1,0 +1,10 @@
+ check_status | ods_rows | mart_rows | mart_distinct | null_required 
+--------------+----------+-----------+---------------+---------------
+ PASS         |      322 |       322 |           322 |             0
+(1 row)
+
+ check_status | max_day_change_diff | max_volatility_diff | compared_rows 
+--------------+---------------------+---------------------+---------------
+ PASS         |              0.0000 |              0.0000 |           315
+(1 row)
+
